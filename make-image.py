@@ -84,17 +84,17 @@ SECONDARY = [
     (5, "TUNNEL FIRE KILLS 26 IN CHINA",
      "A lorry ignites in the Jikeng tunnel in Fujian on Friday night, trapping drivers on the Shenyang–Haikou expressway.",
      "XINHUA, 6 DEC", "ASIA", "flame"),
-    (6, "SAUDIS ANSWER HOUTHI THREATS",
-     "The Saudi-led coalition strikes Houthi assets after the rebels threaten Riyadh and Jeddah and claim port attacks.",
-     "AL JAZEERA, 6 DEC", "MID EAST", "blast"),
-    (7, "EISENKOT TO FORM GOVERNMENT",
-     "Israel's president tasks Gadi Eisenkot with forming a government after the deadlocked 27 Oct election; a deal with Bennett gives him 48 seats.",
+    (6, "CHELSEA ROUT LIVERPOOL 3–0",
+     "Caicedo, Emegha and Estevao sink 10-man Liverpool at Stamford Bridge; Barcola is sent off on the hour.",
+     "REUTERS, 6 DEC", "EUROPE", "ball"),
+    (7, "EISENKOT: GOVERNMENT READY",
+     "Eisenkot plans to tell President Herzog on Sunday he has a government, hours before his mandate expires; his four-party bloc holds 48 seats.",
      "AP, 6 DEC", "MID EAST", "handshake"),
     (8, "KIM ENDS CHINA STATE VISIT",
      "Kim Jong Un wraps up his first state visit to China, meeting Xi Jinping in Beijing, and heads home, KCNA reports.",
      "KCNA, 6 DEC", "ASIA", "flag"),
-    (9, "RUSSIAN STRIKES KILL 10",
-     "Overnight and Saturday attacks across Ukraine kill at least 10 people, Kyiv says, as winter closes in on the front line.",
+    (9, "RUSSIAN STRIKES KILL 12",
+     "Overnight and Saturday attacks across Ukraine kill at least 12 people, Kyiv says, as winter closes in on the front line.",
      "AP, 6 DEC", "EUROPE", "rocket"),
     (10, "F-16 DOWN NEAR HORMUZ",
      "A US Air Force F-16 crashes near the Strait of Hormuz on Friday; the pilot is rescued by an unmanned boat, CENTCOM says.",
@@ -106,13 +106,13 @@ SECONDARY = [
      "Ex-Trump adviser John Bolton is jailed for mishandling classified material, a court rules.",
      "US COURT, 6 DEC", "N. AMERICA", "gavel"),
     (13, "NVIDIA DELAYS ITS 10-Q",
-     "Nvidia delays its quarterly filing and discloses material weaknesses in financial controls, days after Huang's Senate grilling.",
+     "Nvidia delays its quarterly filing and discloses material weaknesses in financial controls, a day after Huang's Senate grilling.",
      "SEC FILING, 6 DEC", "N. AMERICA", "chart"),
 ]
 
 # (headline, summary) — brief items for ALSO ON
 BRIEFS = [
-    ("CHELSEA 3–0 LIVERPOOL", "Caicedo, Emegha and Estevao sink 10-man Liverpool."),
+    ("FOREST 0–0 BRIGHTON", "Brighton stay fourth after a scoreless draw."),
     ("MAN UTD 3–1 COVENTRY", "First league win since August after a 95-min fan delay."),
     ("VILLA 3–3 PALACE", "Villa rally from 3–0 down; Mbaye levels in the 95th."),
     ("HULL 2–0 BOURNEMOUTH", "Gourna-Douath and Belloumi end a 12-match unbeaten run."),
@@ -130,7 +130,7 @@ BRIEFS = [
     ("CHINA TESTS SATELLITE KILL", "Reuters: satellite-based missile interception tried."),
     ("SCHUMER RE-ELECTED 38–12", "Senate Democrats keep their majority leader."),
     ("HEZBOLLAH'S NEW MOVEMENT", "A political front 'to defend its existence'."),
-    ("MANGIONE: 25-YEAR MAX", "Lawyers ask for the maximum sentence."),
+    ("MANGIONE: 25-YEAR MAX", "Lawyers ask judge to cap it at 25 years."),
     ("WAYNE FOREST", "Trump renames a California forest for John Wayne."),
     ("GREECE TAX SITE HACKED", "Portal knocked offline in a cyber-attack."),
     ("ARTIST AWARDS OPEN", "Asia Artist Awards begin two nights in Kaohsiung."),
@@ -146,9 +146,9 @@ DATE_CHECK = [
     ("Estonia closes Russia border", "Mon 30 Nov"),
     ("Paraguay ex-first lady charged", "Wed 2 Dec"),
     ("Pope condemns church attacks", "Wed 2 Dec"),
-    ("Cuba leaflet plane", "Tue 1 Dec"),
-    ("Trump → Dana White job", "conflicting reports; not used"),
+    ("Saudi–Houthi strikes", "29 Nov–1 Dec"),
     ("Nepal flood death toll", "August floods; update undated"),
+    ("Cuba leaflet plane", "Tue 1 Dec"),
 ]
 
 TIMELINE = [
@@ -156,11 +156,11 @@ TIMELINE = [
     ("SAT AM", "Bitcoin low\n$40,906"),
     ("SAT PM", "Hasan executed\nFort Hood"),
     ("SAT 17:25", "Worst week\nsince FTX"),
-    ("SAT 17:39", "Russia attacks\nkill 10"),
+    ("SAT 09:59", "Russia attacks\nkill 12"),
     ("SAT 19:33", "Reuters PL\nroundup in"),
     ("SAT 20:06", "Reko Diq:\n8 dead"),
-    ("SAT EVE", "Eisenkot tasked\nto form govt"),
-    ("SUN 00:03", "This page\nmade, 6 Dec"),
+    ("SUN", "Eisenkot: govt\nready today"),
+    ("SUN 00:30", "This page\nmade, 6 Dec"),
 ]
 
 MAP_DOTS = [  # (number, lon, lat, display dx, dy) — offsets unclutter the map
@@ -267,6 +267,15 @@ def draw_icon(d, kind, x, y, s, bg, fg=(255, 255, 255)):
         d.line([(x + 12 * u, y + 6 * u), (x + 12 * u, y + 42 * u)], fill=fg, width=4)
         d.polygon([(x + 12 * u, y + 6 * u), (x + 40 * u, y + 12 * u),
                    (x + 12 * u, y + 22 * u)], fill=(255, 90, 90))
+    elif kind == "ball":  # soccer ball
+        d.ellipse([x + 8 * u, y + 8 * u, x + 40 * u, y + 40 * u], fill=fg)
+        d.polygon([(x + 24 * u, y + 16 * u), (x + 30 * u, y + 21 * u),
+                   (x + 28 * u, y + 28 * u), (x + 20 * u, y + 28 * u),
+                   (x + 18 * u, y + 21 * u)], fill=INK)
+        d.ellipse([x + 12 * u, y + 12 * u, x + 16 * u, y + 16 * u], fill=INK)
+        d.ellipse([x + 32 * u, y + 12 * u, x + 36 * u, y + 16 * u], fill=INK)
+        d.ellipse([x + 12 * u, y + 32 * u, x + 16 * u, y + 36 * u], fill=INK)
+        d.ellipse([x + 32 * u, y + 32 * u, x + 36 * u, y + 36 * u], fill=INK)
 
 
 def draw_lead_art(d, kind, x, y, w, h):
@@ -306,13 +315,11 @@ def draw_lead_art(d, kind, x, y, w, h):
             d.rectangle([cx - 18, y + 28, cx + 18, y + 36], fill=(247, 242, 231))
         d.polygon([(x + w // 2, y + 30), (x + w - 20, y + 30),
                    (x + w // 2, y + 6)], fill=(247, 242, 231))
-        # gavel resting on its block, clock showing 1pm
+        # gavel resting on its block
         d.rectangle([x + w // 2 - 34, y + h - 48, x + w // 2 + 34, y + h - 32],
                     fill=(26, 26, 26))
         d.rectangle([x + w // 2 - 46, y + h - 30, x + w // 2 + 46, y + h - 24],
                     fill=(26, 26, 26))
-        d.ellipse([x + w - 64, y + 10, x + w - 20, y + 54], fill=(255, 214, 90))
-        d.text((x + w - 52, y + 22), "1", font=font(SANS_B, 22), fill=INK)
 
 
 # ---------------------------------------------------------------- layout
@@ -339,7 +346,7 @@ def build():
            font=font(SANS_B, 15), fill=(255, 255, 255), anchor="ma")
 
     # ---- stats strip
-    stats = ("AFRICA 2    AMERICAS 7    ASIA 6    EUROPE 12    MIDDLE EAST 5    "
+    stats = ("AFRICA 2    AMERICAS 7    ASIA 6    EUROPE 13    MIDDLE EAST 4    "
              "WORLD 3")
     d.text((W // 2, 134), stats, font=font(SANS_B, 11), fill=BLUE, anchor="ma")
     rule(d, M, 152, X1, INK, 1)
@@ -425,8 +432,8 @@ def build():
     # region bars, right of map
     bx = M + map_w + 16
     d.text((bx, my - 14), "STORIES BY REGION", font=font(SANS_B, 11), fill=RED)
-    regions = [("EUROPE", 12, BLUE), ("AMERICAS", 7, (46, 110, 70)),
-               ("ASIA", 6, (120, 70, 30)), ("MIDDLE EAST", 5, RED),
+    regions = [("EUROPE", 13, BLUE), ("AMERICAS", 7, (46, 110, 70)),
+               ("ASIA", 6, (120, 70, 30)), ("MIDDLE EAST", 4, RED),
                ("WORLD", 3, (16, 24, 48)), ("AFRICA", 2, GOLD)]
     by = my + 1
     for name, count, color in regions:
